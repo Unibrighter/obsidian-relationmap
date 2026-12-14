@@ -1,0 +1,53 @@
+/*
+ * RelationMap 插件样式。颜色全走 Obsidian 的 CSS 变量(官方 Plugin guidelines "No hardcoded styling"),
+ * 明暗主题、社区主题都跟着变。
+ *
+ */
+
+.relationmap-block {
+	position: relative;
+	height: var(--relationmap-height, 480px);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background-color: var(--background-primary);
+	overflow: hidden;
+	margin: var(--size-4-2) 0;
+}
+
+.relationmap-canvas {
+	position: absolute;
+	inset: 0;
+}
+
+.relationmap-toolbar {
+	position: absolute;
+	top: var(--size-4-2);
+	right: var(--size-4-2);
+	display: flex;
+	gap: var(--size-4-1);
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	padding: 2px;
+}
+
+.relationmap-status {
+	position: absolute;
+	left: var(--size-4-3);
+	bottom: var(--size-4-2);
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	pointer-events: none;
+}
+
+.relationmap-block.is-empty .relationmap-status {
+	top: 50%;
+	bottom: auto;
+	left: var(--size-4-4);
+	right: var(--size-4-4);
+	transform: translateY(-50%);
+	text-align: center;
+	font-size: var(--font-ui-small);
+}
+
+/* 画布本身的样式在 src/view/canvas-style.ts(装在 shadow root 里,原因写在那个文件开头) */

@@ -1,0 +1,106 @@
+{
+  "note": "Copied by scripts/sync-canvas.mjs, then changed only by the patches listed below (the script applies them on every sync). Do not edit these files; run the script again instead.",
+  "repository": "relationmap.io (private)",
+  "pathInRepository": "mvp3-integration/web/public/",
+  "reference": "ebc66904e7bf5648fb5ea51931e4bf1a4e5e7da1",
+  "commit": "ebc66904e7bf5648fb5ea51931e4bf1a4e5e7da1",
+  "committedAt": "2026-12-05T12:54:30Z",
+  "replacedByShim": [
+    "edit/js/avatar-style.js"
+  ],
+  "patches": [
+    {
+      "file": "edit-next/js/actions.js",
+      "reason": "Comment wording only: internal figures removed. The code is unchanged.",
+      "find": "/^ \\* 新建的人、线长什么样,照线上真图\\(2026-11-28 数过 [\\d,]+ 张、[\\d,]+ 个人\\):$/m",
+      "replace": " * 新建的人、线长什么样,照线上真图(2026-11-28 数过):"
+    },
+    {
+      "file": "edit-next/js/actions.js",
+      "reason": "Comment wording only: internal figures removed. The code is unchanged.",
+      "find": "/^ \\* 线上 [\\d,]+ 条规则的关键词全是这个写法\\(2026-11-30 扫 [\\d,]+ 张图\\)。$/m",
+      "replace": " * 线上规则的关键词全是这个写法(2026-11-30 扫过)。"
+    },
+    {
+      "file": "edit-next/js/canvas-view.js",
+      "reason": "Obsidian review rule obsidianmd/no-static-styles-assignment (an error for new submissions): hide the dot grid by toggling the rm-grid-hidden class, like rm-far and rm-dots above, instead of a fixed inline background-image. The stylesheet hides the grid for that class (plugin: src/view/canvas-style.ts).",
+      "find": "    // 底纹点阵跟着视图走;缩得太小点会糊成一片灰,干脆不画\n    if (view.k < GRID_MINIMUM_ZOOM) {\n      container.style.backgroundImage = 'none';\n    } else {\n      const spacing = GRID_SPACING * view.k;\n      container.style.backgroundImage = '';\n      container.style.backgroundSize = `${spacing.toFixed(2)}px ${spacing.toFixed(2)}px`;",
+      "replace": "    // 底纹点阵跟着视图走;缩得太小点会糊成一片灰,干脆不画。\n    // 藏点阵切类(样式表里 .rm-grid-hidden 写 background-image: none),不写死行内样式:Obsidian 插件审核 no-static-styles-assignment\n    const gridHidden = view.k < GRID_MINIMUM_ZOOM;\n    container.classList.toggle('rm-grid-hidden', gridHidden);\n    if (!gridHidden) {\n      const spacing = GRID_SPACING * view.k;\n      container.style.backgroundSize = `${spacing.toFixed(2)}px ${spacing.toFixed(2)}px`;"
+    },
+    {
+      "file": "edit-next/js/chart-schema.js",
+      "reason": "Comment wording only: internal figures removed. The code is unchanged.",
+      "find": "/^ \\* 2026-11-28 量过线上 [\\d,]+ 张图\\(只看键名和类型\\):$/m",
+      "replace": " * 2026-11-28 量过线上的图(只看键名和类型):"
+    },
+    {
+      "file": "edit-next/js/chart-schema.js",
+      "reason": "Comment wording only: internal figures removed. The code is unchanged.",
+      "find": "/^ \\* {3}- [\\d,]+ 个人名首尾带空格、[\\d,]+ 条关系名超过 40 字符:读写都不许修剪。$/m",
+      "replace": " *   - 有人名首尾带空格、有关系名超过 40 字符:读写都不许修剪。"
+    },
+    {
+      "file": "edit-next/js/chart-schema.js",
+      "reason": "Comment wording only: internal figures removed. The code is unchanged.",
+      "find": "/^ \\* {3}- [\\d,]+ 个人没有坐标\\([\\d,]+ 张图,都是模板形状\\);24 个内置模板全部没有坐标。$/m",
+      "replace": " *   - 有人没有坐标(都是模板形状);24 个内置模板全部没有坐标。"
+    },
+    {
+      "file": "edit-next/js/chart-schema.js",
+      "reason": "Comment wording only: internal figures removed. The code is unchanged.",
+      "find": "/^ \\* {3}- 约[^条]+条线没有 bidirectional \\/ color 这两个键;分组和标签上有编辑器不认识的 icon 键。$/m",
+      "replace": " *   - 有的线没有 bidirectional / color 这两个键;分组和标签上有编辑器不认识的 icon 键。"
+    },
+    {
+      "file": "edit-next/js/geometry.js",
+      "reason": "Comment wording only: internal figures removed. The code is unchanged.",
+      "find": "/^\\/\\/ \\(2026-11-30 拿 24 个模板 \\+ [\\d,]+ 张真图在改前改后各算一遍 scene、命中、落点,摘要相同\\)。$/m",
+      "replace": "// (2026-11-30 拿 24 个模板 + 真图在改前改后各算一遍 scene、命中、落点,摘要相同)。"
+    },
+    {
+      "file": "edit-next/js/geometry.js",
+      "reason": "Comment wording only: internal figures removed. The code is unchanged.",
+      "find": "/^ \\* \\(2026-11-28 在 [\\d,]+ 张真图上量到 [\\d,]+ 条\\)。$/m",
+      "replace": " * (2026-11-28 在真图上量到过)。"
+    },
+    {
+      "file": "edit-next/js/placing.js",
+      "reason": "Comment wording only: internal figures removed. The code is unchanged.",
+      "find": "/^ \\* 2026-11-28 数过线上 [\\d,]+ 张图:头像相距不到 14 px 的人,[\\d,]+ 张图里有\\(占 [\\d.]+%\\)。$/m",
+      "replace": " * 2026-11-28 数过线上的图:头像相距不到 14 px 的人,不少图里有。"
+    },
+    {
+      "file": "edit/js/config.js",
+      "reason": "Comment wording only: internal figures removed. The code is unchanged.",
+      "find": "/^ {2}\\/\\/ 线上 [\\d,]+ 张图 \\/ [\\d,]+ 人受影响,全是用户亲手给这个 label 定过、却一直没显示出来的色。$/m",
+      "replace": "  // 线上受影响的,全是用户亲手给这个 label 定过、却一直没显示出来的色。"
+    },
+    {
+      "file": "edit/js/utils.js",
+      "reason": "ESLint no-useless-escape: \"/\" needs no escape inside a character class. The pattern matches exactly the same strings.",
+      "find": "\\([0-9a-z%.,\\s\\/+-]*\\)",
+      "replace": "\\([0-9a-z%.,\\s/+-]*\\)"
+    },
+    {
+      "file": "edit/js/utils.js",
+      "reason": "Comment wording only: internal figures removed. The code is unchanged.",
+      "find": "/^ \\* 线上 2026-11-15 全量核对:节点、边、分组、标签、关键词规则的颜色共 [\\d,]+ 个非空值,全是 #RRGGBB。$/m",
+      "replace": " * 线上 2026-11-15 全量核对:节点、边、分组、标签、关键词规则的颜色,非空值全是 #RRGGBB。"
+    }
+  ],
+  "files": {
+    "edit-next/js/actions.js": "027d76bc51608177098d3ae95626c2da737793ceb11fe20e4ae9e250e897fc0c",
+    "edit-next/js/canvas-view.js": "4a164ffed4b6e63cc00b8832f3df68df6c820a4da25b534ea34a8467fcbe7b7c",
+    "edit-next/js/chart-schema.js": "a3ad8a32edb4cd4269b46239bfd583819bc73c3e317fc9d8cb287c8e84145fd1",
+    "edit-next/js/geometry.js": "05658a2f6670b5bb5f12f17572e667aa360a8b32c86748cb8e80c3f3ccfa7d32",
+    "edit-next/js/layout.js": "82f5d29dd31b22a744939f11d7933bd1eea083c0310d312a3731067e5249f791",
+    "edit-next/js/measure.js": "0d265d32547ee43caddf3d0c3e496a1fab502744d597fb63be95158e9110bc51",
+    "edit-next/js/paint.js": "d4a8dc5e9eef89d58cdcf4773c03f63bd28b5a31077bd00cf10bccaeb95f110d",
+    "edit-next/js/placing.js": "2729a2f54040d89a5a7417f2a2cc6ceb1dfa872a9b4e8a688abc61ff39f30e43",
+    "edit-next/js/scene.js": "098b82c7816ba87f79da256f454c5f332be6482ba314894e530b0cfbf5a720b3",
+    "edit-next/js/store.js": "5f13247e90dd93a19fdfea8c2a1a4a5b3d6976229a729ecaba4fdc85c77f1c17",
+    "edit/js/config.js": "fc8c0aead21d43de201a31826523fa0ead56554dd0a48deb997c3d83d62f84d4",
+    "edit/js/placement.js": "fa3c09528ded5638c85a75bab1fcf2906fd8d2c1010226b65fc8d0c48390d0b5",
+    "edit/js/utils.js": "eb1a34c0ac90ef1928b6cd6cf6d970333f85467cbeccc053d2375154e1663259"
+  }
+}
