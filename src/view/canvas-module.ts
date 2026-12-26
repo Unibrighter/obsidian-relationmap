@@ -2,6 +2,7 @@
  * canvas-module.ts — 给拷进来的画布模块(vendor/relationmap/,纯 JS、不许手改)套上类型
  *
  * 插件侧所有对画布模块的引用都从这里走,不直接 import vendor。
+ * vendor-canvas.d.ts 只告诉 tsc 那几个模块有哪些导出,签名都写在这里。
  * 类型只写插件用到的那几样,按 2026-12-05 那版(SOURCE.json 里的 commit)的实际返回值写;
  * 网站那边改了签名,同步脚本更新 vendor 之后 tsc 不会报,要靠真 Obsidian 里跑一遍验收脚本兜底。
  */

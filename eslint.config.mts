@@ -21,9 +21,15 @@ export default defineConfig(
 			globals: {
 				...globals.browser,
 			},
+		},
+	},
+	// 类型信息只给 TS。vendor/ 和 scripts/ 的 JS 不归 tsconfig 管(allowJs 关着),和扫描器一样不带类型信息查
+	{
+		files: ['**/*.{ts,mts}'],
+		languageOptions: {
 			parserOptions: {
 				projectService: {
-					allowDefaultProject: ['eslint.config.mts', 'scripts/*.mjs'],
+					allowDefaultProject: ['eslint.config.mts'],
 				},
 				tsconfigRootDir: import.meta.dirname,
 			},

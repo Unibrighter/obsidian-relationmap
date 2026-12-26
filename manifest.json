@@ -1,7 +1,7 @@
 {
 	"id": "relationmap",
 	"name": "RelationMap",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"minAppVersion": "1.7.0",
 	"description": "Turn your character notes into a relationship map you can arrange, keep and share. Reads links in your properties, including the Relations format.",
 	"author": "RelationMap",
